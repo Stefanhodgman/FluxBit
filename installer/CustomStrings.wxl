@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="en-US" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+    <!-- Remove banner overlay text (Title/Description shown ON the banner image) -->
+    <!-- Only for dialogs that have a top banner with text overlay -->
+    <String Id="InstallDirDlgTitle" Value=" " />
+    <String Id="InstallDirDlgDescription" Value=" " />
+    <String Id="VerifyReadyDlgTitle" Value=" " />
+    <String Id="VerifyReadyDlgDescription" Value=" " />
+    <String Id="VerifyReadyDlgInstallTitle" Value=" " />
+    <String Id="VerifyReadyDlgInstallDescription" Value=" " />
+    <String Id="VerifyReadyDlgRepairTitle" Value=" " />
+    <String Id="VerifyReadyDlgRepairDescription" Value=" " />
+    <String Id="VerifyReadyDlgRemoveTitle" Value=" " />
+    <String Id="VerifyReadyDlgRemoveDescription" Value=" " />
+    <String Id="LicenseAgreementDlgTitle" Value=" " />
+    <String Id="LicenseAgreementDlgDescription" Value=" " />
+    <String Id="ProgressDlgTitle" Value=" " />
+    <String Id="ProgressDlgDescription" Value=" " />
+    <String Id="ProgressDlgTitleInstalling" Value=" " />
+    <String Id="ProgressDlgTitleRepairing" Value=" " />
+    <String Id="ProgressDlgTitleRemoving" Value=" " />
+    <String Id="ProgressDlgDescriptionInstalling" Value=" " />
+    <String Id="ProgressDlgDescriptionRepairing" Value=" " />
+    <String Id="ProgressDlgDescriptionRemoving" Value=" " />
+</WixLocalization>

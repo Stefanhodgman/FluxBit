@@ -1,0 +1,42 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+fluxbit-cli
+cli/fluxbit-cli
+
+# Test binary
+*.test
+
+# Output of go coverage
+*.out
+
+# Go workspace
+go.work
+go.work.sum
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.wixpdb
+*.msi
+
+# Runtime files
+*.db
+*.cfg
+*.log
+debug.log
+fluxbit.db
+fluxbit.cfg
+icon_preview.png
+nul
