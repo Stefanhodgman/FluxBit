@@ -2,6 +2,8 @@
 
 A minimal network speed monitor with both Windows GUI and cross-platform CLI versions.
 
+🌐 **[fluxbit.app](https://fluxbit.app)** — screenshots and live demos.
+
 ![Windows](https://img.shields.io/badge/Windows-10%2F11-blue)
 ![Linux](https://img.shields.io/badge/Linux-Supported-green)
 ![macOS](https://img.shields.io/badge/macOS-Supported-lightgrey)
