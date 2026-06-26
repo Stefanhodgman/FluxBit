@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FluxCap — real-time network speed monitor for Windows</title>
+<meta name="description" content="FluxCap is a minimal, always-on real-time network speed monitor for Windows — Win32 GUI + cross-platform CLI, in Go. Free and open source.">
+<meta property="og:title" content="FluxCap — network speed monitor for Windows">
+<meta property="og:description" content="A tiny always-on network meter for Windows. Live up/down speed, multiple chart styles, local history. Free & open source.">
+<meta property="og:type" content="website">
+<style>
+  :root{ --bg:#04090e; --panel:#0c141c; --ink:#e8f1f6; --mut:#8aa2b0;
+         --c1:#19e3c2; --c2:#2aa6ff; --line:rgba(255,255,255,.08); }
+  *{box-sizing:border-box} html,body{height:100%}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; display:grid; place-items:center; min-height:100svh; overflow-x:hidden}
+  .aura{position:fixed; inset:-20vmax; z-index:0; pointer-events:none; filter:blur(90px); opacity:.5}
+  .aura b{position:absolute; width:42vmax; height:42vmax; border-radius:50%; mix-blend-mode:screen; animation:f 20s ease-in-out infinite}
+  .aura b:nth-child(1){background:radial-gradient(circle,#19e3c2,transparent 60%); top:6%; left:10%}
+  .aura b:nth-child(2){background:radial-gradient(circle,#2aa6ff,transparent 60%); bottom:4%; right:8%; animation-delay:-7s}
+  @keyframes f{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(3vmax,-3vmax) scale(1.1)}}
+  main{position:relative; z-index:1; width:min(720px,92vw); text-align:center; padding:48px 0}
+  .mark{display:inline-grid; place-items:center; width:82px; height:82px; margin:0 auto 24px; border-radius:20px;
+    background:linear-gradient(150deg,#08222a,#06121a); border:1px solid var(--line);
+    box-shadow:0 0 0 1px rgba(25,227,194,.16),0 22px 56px rgba(42,166,255,.26); font-weight:800; font-size:40px; letter-spacing:-2px}
+  .mark span{background:linear-gradient(120deg,var(--c1),var(--c2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  h1{font-size:clamp(32px,6.4vw,54px); line-height:1.06; margin:0 0 16px; letter-spacing:-1.4px; font-weight:800}
+  h1 em{font-style:normal; background:linear-gradient(120deg,var(--c1),var(--c2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  p.lead{font-size:clamp(16px,2.3vw,19px); color:var(--mut); margin:0 auto 30px; max-width:42ch}
+  .feat{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:26px 0 32px}
+  .feat span{font-size:13px; color:var(--ink); padding:8px 13px; border:1px solid var(--line); border-radius:10px; background:var(--panel)}
+  .row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+  .btn{display:inline-block; padding:13px 24px; border-radius:12px; font-weight:700; text-decoration:none; transition:transform .15s ease, box-shadow .15s ease}
+  .pri{color:#04141a; background:linear-gradient(120deg,var(--c1),var(--c2)); box-shadow:0 14px 38px rgba(25,227,194,.3)}
+  .pri:hover{transform:translateY(-2px); box-shadow:0 20px 50px rgba(42,166,255,.4)}
+  .ghost{color:var(--ink); border:1px solid var(--line); background:rgba(255,255,255,.02)}
+  footer{margin-top:38px; color:#5f7682; font-size:12px}
+  footer a{color:#8aa2b0; text-decoration:none}
+  @media (prefers-reduced-motion:reduce){.aura b{animation:none}}
+</style>
+</head>
+<body>
+  <div class="aura" aria-hidden="true"><b></b><b></b></div>
+  <main>
+    <div class="mark"><span>Fc</span></div>
+    <h1>Your network speed, <em>always in view.</em></h1>
+    <p class="lead">FluxCap is a minimal, always-on real-time network speed monitor for Windows — a tiny window that shows live up/down throughput, with a cross-platform CLI too. Written in Go.</p>
+    <div class="feat">
+      <span>Live up / down speed</span>
+      <span>Multiple chart styles</span>
+      <span>Tiny always-on-top window</span>
+      <span>Local history (SQLite)</span>
+      <span>No tracking</span>
+      <span>Free &amp; open source</span>
+    </div>
+    <div class="row">
+      <a class="btn pri" href="https://github.com/Stefanhodgman/FluxCap">Get it on GitHub</a>
+      <a class="btn ghost" href="https://github.com/Stefanhodgman/FluxCap/releases">Downloads</a>
+    </div>
+    <footer>FluxCap &middot; free &amp; open source &middot; <a href="https://github.com/Stefanhodgman/FluxCap">github.com/Stefanhodgman/FluxCap</a></footer>
+  </main>
+</body>
+</html>
