@@ -437,9 +437,9 @@ func getWindowZOrder() uintptr {
 
 // Startup registry management
 const startupRegPath = `Software\Microsoft\Windows\CurrentVersion\Run`
-const startupValueName = "FluxBit"
+const startupValueName = "FluxCap"
 
-// isStartupEnabled checks if FluxBit is configured to start with Windows
+// isStartupEnabled checks if FluxCap is configured to start with Windows
 func isStartupEnabled() bool {
 	var hKey uintptr
 	pathPtr, _ := syscall.UTF16PtrFromString(startupRegPath)
@@ -475,7 +475,7 @@ func isStartupEnabled() bool {
 	return enabled
 }
 
-// setStartupEnabled enables or disables FluxBit startup with Windows
+// setStartupEnabled enables or disables FluxCap startup with Windows
 func setStartupEnabled(enabled bool) error {
 	if menuLogger != nil {
 		menuLogger.Printf("Setting startup enabled: %v", enabled)
@@ -567,8 +567,8 @@ func showFirstRunStartupDialog(hwnd syscall.Handle) bool {
 		inputLogger.Println("Showing first run startup dialog")
 	}
 
-	title, _ := syscall.UTF16PtrFromString("FluxBit - Startup Preference")
-	message, _ := syscall.UTF16PtrFromString("Would you like FluxBit to start automatically when Windows starts?\n\nYou can change this later from the system tray menu.")
+	title, _ := syscall.UTF16PtrFromString("FluxCap - Startup Preference")
+	message, _ := syscall.UTF16PtrFromString("Would you like FluxCap to start automatically when Windows starts?\n\nYou can change this later from the system tray menu.")
 
 	ret, _, _ := messageBoxW.Call(
 		uintptr(hwnd),
@@ -600,7 +600,7 @@ func showNpcapInstallDialog(hwnd syscall.Handle) bool {
 		inputLogger.Println("Showing Npcap install dialog")
 	}
 
-	title, _ := syscall.UTF16PtrFromString("FluxBit - Enhanced Features Available")
+	title, _ := syscall.UTF16PtrFromString("FluxCap - Enhanced Features Available")
 	message, _ := syscall.UTF16PtrFromString("Npcap enables advanced network monitoring features:\n\n• Separate LAN vs Internet traffic tracking\n• More accurate network statistics\n• Free and open source\n\nNpcap is third-party software from npcap.com (the makers of Nmap/Wireshark).\nIt has its own license terms which you will see during installation.\n\nWould you like to download and install Npcap now?")
 
 	ret, _, _ := messageBoxW.Call(
@@ -790,7 +790,7 @@ func initInputDialog() {
 	if inputDialogInitialized {
 		return
 	}
-	inputDialogClassPtr = syscall.StringToUTF16Ptr("FluxBitInputDialog")
+	inputDialogClassPtr = syscall.StringToUTF16Ptr("FluxCapInputDialog")
 	inputDialogProcPtr = syscall.NewCallback(inputDialogProc)
 	wc := WNDCLASSEXW{
 		CbSize:        uint32(unsafe.Sizeof(WNDCLASSEXW{})),
@@ -1486,7 +1486,7 @@ func scheduleSpeedTestIfNeeded(hwnd syscall.Handle) {
 	}
 }
 
-// launchTerminalMode opens a new terminal window with the CLI version of FluxBit
+// launchTerminalMode opens a new terminal window with the CLI version of FluxCap
 func launchTerminalMode() {
 	// Get the path to the current executable
 	exePath, err := os.Executable()
@@ -1501,9 +1501,9 @@ func launchTerminalMode() {
 		menuLogger.Printf("Executable path: %s", exePath)
 	}
 
-	// CLI binary should be in the same directory as fluxbit-cli.exe
+	// CLI binary should be in the same directory as fluxcap-cli.exe
 	exeDir := filepath.Dir(exePath)
-	cliPath := filepath.Join(exeDir, "fluxbit-cli.exe")
+	cliPath := filepath.Join(exeDir, "fluxcap-cli.exe")
 
 	if menuLogger != nil {
 		menuLogger.Printf("Looking for CLI at: %s", cliPath)
@@ -1516,7 +1516,7 @@ func launchTerminalMode() {
 		}
 		messageBoxW.Call(
 			0,
-			uintptr(unsafe.Pointer(syscall.StringToUTF16Ptr("Terminal Mode binary (fluxbit-cli.exe) not found.\n\nPlease ensure it's in the same directory as FluxBit."))),
+			uintptr(unsafe.Pointer(syscall.StringToUTF16Ptr("Terminal Mode binary (fluxcap-cli.exe) not found.\n\nPlease ensure it's in the same directory as FluxCap."))),
 			uintptr(unsafe.Pointer(syscall.StringToUTF16Ptr("Terminal Mode"))),
 			MB_ICONWARNING,
 		)
@@ -1531,12 +1531,12 @@ func launchTerminalMode() {
 	wtPath := os.Getenv("LOCALAPPDATA") + "\\Microsoft\\WindowsApps\\wt.exe"
 	if _, err := os.Stat(wtPath); err == nil {
 		// Use Windows Terminal - run cmd /k to keep terminal open if CLI crashes
-		cmd = exec.Command(wtPath, "--title", "FluxBit Terminal", "cmd.exe", "/k", cliPath)
-		cmdDesc = fmt.Sprintf("wt.exe --title \"FluxBit Terminal\" cmd.exe /k \"%s\"", cliPath)
+		cmd = exec.Command(wtPath, "--title", "FluxCap Terminal", "cmd.exe", "/k", cliPath)
+		cmdDesc = fmt.Sprintf("wt.exe --title \"FluxCap Terminal\" cmd.exe /k \"%s\"", cliPath)
 	} else {
 		// Fall back to cmd.exe with /k to keep window open
-		cmd = exec.Command("cmd.exe", "/c", "start", "\"FluxBit Terminal\"", "cmd.exe", "/k", cliPath)
-		cmdDesc = fmt.Sprintf("cmd.exe /c start \"FluxBit Terminal\" cmd.exe /k \"%s\"", cliPath)
+		cmd = exec.Command("cmd.exe", "/c", "start", "\"FluxCap Terminal\"", "cmd.exe", "/k", cliPath)
+		cmdDesc = fmt.Sprintf("cmd.exe /c start \"FluxCap Terminal\" cmd.exe /k \"%s\"", cliPath)
 	}
 
 	if menuLogger != nil {

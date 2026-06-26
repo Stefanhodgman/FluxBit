@@ -4,8 +4,8 @@
 *.dll
 *.so
 *.dylib
-fluxbit-cli
-cli/fluxbit-cli
+fluxcap-cli
+cli/fluxcap-cli
 
 # Test binary
 *.test
@@ -36,7 +36,7 @@ Thumbs.db
 *.cfg
 *.log
 debug.log
-fluxbit.db
-fluxbit.cfg
+fluxcap.db
+fluxcap.cfg
 icon_preview.png
 nul

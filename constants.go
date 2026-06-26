@@ -432,7 +432,7 @@ type PeerInfo struct {
 	DownloadSpeed float64   `json:"download_speed"`
 	UploadSpeed   float64   `json:"upload_speed"`
 	LastSeen      time.Time `json:"-"`
-	IsFluxBit     bool      `json:"-"` // true = FluxBit peer with speed data
+	IsFluxCap     bool      `json:"-"` // true = FluxCap peer with speed data
 }
 
 type DiscoveryMessage struct {

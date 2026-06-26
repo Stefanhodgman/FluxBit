@@ -20,13 +20,13 @@
     },
     "StringFileInfo": {
         "Comments": "Real-time network speed monitor for Windows",
-        "CompanyName": "FluxBit",
-        "FileDescription": "FluxBit Network Monitor",
+        "CompanyName": "FluxCap",
+        "FileDescription": "FluxCap Network Monitor",
         "FileVersion": "1.0.0.0",
-        "InternalName": "fluxbit",
-        "LegalCopyright": "Copyright (c) 2025 FluxBit",
-        "OriginalFilename": "fluxbit.exe",
-        "ProductName": "FluxBit",
+        "InternalName": "fluxcap",
+        "LegalCopyright": "Copyright (c) 2025 FluxCap",
+        "OriginalFilename": "fluxcap.exe",
+        "ProductName": "FluxCap",
         "ProductVersion": "1.0.0.0"
     },
     "VarFileInfo": {
@@ -36,5 +36,5 @@
         }
     },
     "IconPath": "icon.ico",
-    "ManifestPath": "fluxbit.manifest"
+    "ManifestPath": "fluxcap.manifest"
 }

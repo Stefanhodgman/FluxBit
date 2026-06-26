@@ -34,7 +34,7 @@ func initSuperWebView() error {
 		Debug:     false,
 		AutoFocus: true,
 		WindowOptions: webview2.WindowOptions{
-			Title:  "FluxBit",
+			Title:  "FluxCap",
 			Width:  uint(superWidth),
 			Height: uint(superHeight),
 			Center: true,
@@ -181,7 +181,7 @@ type PeerData struct {
 	Name      string  `json:"name"`
 	IP        string  `json:"ip"`
 	Active    bool    `json:"active"`
-	IsFluxBit bool    `json:"isFluxBit"`
+	IsFluxCap bool    `json:"isFluxCap"`
 	DownSpeed float64 `json:"downSpeed,omitempty"`
 	UpSpeed   float64 `json:"upSpeed,omitempty"`
 }
@@ -264,6 +264,6 @@ func getMinimalDashboardHTML() string {
 body{background:#1a1a1a;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
 .msg{text-align:center}h1{color:#008080}
 </style></head><body>
-<div class="msg"><h1>FluxBit</h1><p>Dashboard loading...</p></div>
+<div class="msg"><h1>FluxCap</h1><p>Dashboard loading...</p></div>
 </body></html>`
 }

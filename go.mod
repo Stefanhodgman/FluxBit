@@ -1,4 +1,4 @@
-module fluxbit
+module fluxcap
 
 go 1.24.0
 

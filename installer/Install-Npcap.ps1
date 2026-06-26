@@ -16,7 +16,7 @@ $TempDir = [System.IO.Path]::GetTempPath()
 Add-Type -AssemblyName System.Windows.Forms
 [System.Windows.Forms.MessageBox]::Show(
     "Npcap will now be downloaded from npcap.com and launched.`n`nA PowerShell window will show download progress, then the Npcap installer will open.`n`nPlease complete the Npcap installation wizard when it appears.",
-    "FluxBit - Installing Npcap",
+    "FluxCap - Installing Npcap",
     [System.Windows.Forms.MessageBoxButtons]::OK,
     [System.Windows.Forms.MessageBoxIcon]::Information
 ) | Out-Null
@@ -30,7 +30,7 @@ try {
     Write-Host "Checking for latest Npcap version..." -ForegroundColor Green
 
     $webClient = New-Object System.Net.WebClient
-    $webClient.Headers.Add("User-Agent", "FluxBit Npcap Installer")
+    $webClient.Headers.Add("User-Agent", "FluxCap Npcap Installer")
 
     try {
         $html = $webClient.DownloadString("https://npcap.com/")

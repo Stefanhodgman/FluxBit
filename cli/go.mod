@@ -1,4 +1,4 @@
-module fluxbit-cli
+module fluxcap-cli
 
 go 1.21
 

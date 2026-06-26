@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FluxBit</title>
+    <title>FluxCap</title>
     <style>
         :root {
             --color-download: #00C000;
@@ -267,7 +267,7 @@
             width: 10px;
             height: 10px;
         }
-        .peer-icon.fluxbit { color: var(--color-teal); }
+        .peer-icon.fluxcap { color: var(--color-teal); }
         .peer-icon.other { color: var(--text-secondary); }
         .peer-name {
             flex: 1;
@@ -300,7 +300,7 @@
 </head>
 <body>
     <div class="header">
-        <h1>FluxBit</h1>
+        <h1>FluxCap</h1>
         <button class="collapse-btn" onclick="collapseView()">Collapse</button>
     </div>
     <div class="dashboard">
@@ -380,7 +380,7 @@
         var graphCanvas = null, graphCtx = null, resizeTimeout = null;
         var currentGraphStyle = GRAPH_AREA;
 
-        var fluxbitIcon = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1L2 4v4c0 4.4 2.6 6.9 6 8 3.4-1.1 6-3.6 6-8V4L8 1zm0 2l4 2v3c0 3.3-1.9 5.2-4 6-2.1-.8-4-2.7-4-6V5l4-2z"/><circle cx="8" cy="8" r="2"/></svg>';
+        var fluxcapIcon = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1L2 4v4c0 4.4 2.6 6.9 6 8 3.4-1.1 6-3.6 6-8V4L8 1zm0 2l4 2v3c0 3.3-1.9 5.2-4 6-2.1-.8-4-2.7-4-6V5l4-2z"/><circle cx="8" cy="8" r="2"/></svg>';
         var deviceIcon = '<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="3"/></svg>';
 
         function setTheme(theme) {
@@ -447,12 +447,12 @@
                     var div = document.createElement('div');
                     div.className = 'peer-item';
                     var speedTxt = '';
-                    if (p.isFluxBit && (p.downSpeed > 0 || p.upSpeed > 0)) {
+                    if (p.isFluxCap && (p.downSpeed > 0 || p.upSpeed > 0)) {
                         speedTxt = (p.downSpeed > 0 ? '\u2193' + p.downSpeed.toFixed(0) : '') +
                                    (p.upSpeed > 0 ? ' \u2191' + p.upSpeed.toFixed(0) : '');
                     }
-                    div.innerHTML = '<div class="peer-icon ' + (p.isFluxBit ? 'fluxbit' : 'other') + '">' +
-                        (p.isFluxBit ? fluxbitIcon : deviceIcon) + '</div>' +
+                    div.innerHTML = '<div class="peer-icon ' + (p.isFluxCap ? 'fluxcap' : 'other') + '">' +
+                        (p.isFluxCap ? fluxcapIcon : deviceIcon) + '</div>' +
                         '<span class="peer-name">' + p.name + '</span>' +
                         (speedTxt ? '<span class="peer-speed">' + speedTxt + '</span>' : '');
                     list.appendChild(div);

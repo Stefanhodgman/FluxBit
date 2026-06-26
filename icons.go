@@ -23,5 +23,5 @@ const (
 	ICON_CANCEL      = "\uE711"
 	ICON_PIN         = "\uE718" // Pinned (always on top)
 	ICON_UNPIN       = "\uE77A" // Unpinned (not always on top)
-	ICON_FLUXBIT     = "\uE945" // NetworkTower - FluxBit peer indicator
+	ICON_FLUXCAP     = "\uE945" // NetworkTower - FluxCap peer indicator
 )

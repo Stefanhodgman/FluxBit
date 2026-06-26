@@ -26,7 +26,7 @@ type IPCPeer struct {
 	IP            string  `json:"ip"`
 	DownloadSpeed float64 `json:"downloadSpeed"`
 	UploadSpeed   float64 `json:"uploadSpeed"`
-	IsFluxBit     bool    `json:"isFluxBit"`
+	IsFluxCap     bool    `json:"isFluxCap"`
 }
 
 // IPCStats matches the data sent by the GUI
@@ -89,7 +89,7 @@ func getNetworkStats() NetworkStats {
 	return stats
 }
 
-// connectToIPC connects to the FluxBit GUI IPC server
+// connectToIPC connects to the FluxCap GUI IPC server
 func connectToIPC() error {
 	ipcConnMutex.Lock()
 	defer ipcConnMutex.Unlock()
@@ -153,7 +153,7 @@ func getWindowsIPCStats(stats NetworkStats) NetworkStats {
 	// Try to connect if not connected
 	if !ipcConnected {
 		if err := connectToIPC(); err != nil {
-			stats.NetworkInterface = "Not connected to FluxBit GUI"
+			stats.NetworkInterface = "Not connected to FluxCap GUI"
 			stats.NetworkMode = "Disconnected"
 			return stats
 		}

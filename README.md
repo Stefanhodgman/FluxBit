@@ -1,8 +1,8 @@
-# FluxBit
+# FluxCap
 
 A minimal network speed monitor with both Windows GUI and cross-platform CLI versions.
 
-🌐 **[fluxbit.app](https://fluxbit.app)** — screenshots and live demos.
+🌐 **[stefanhodgman.github.io/FluxCap](https://stefanhodgman.github.io/FluxCap/)** — screenshots and live demos.
 
 ![Windows](https://img.shields.io/badge/Windows-10%2F11-blue)
 ![Linux](https://img.shields.io/badge/Linux-Supported-green)
@@ -10,11 +10,11 @@ A minimal network speed monitor with both Windows GUI and cross-platform CLI ver
 ![Go](https://img.shields.io/badge/Go-1.21+-00ADD8)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-> **Project status (May 2026):** FluxBit is a personal / portfolio project, provided free and as-is. It is **not** a commercial product and is not for sale. Active development is frozen.
+> **Project status (May 2026):** FluxCap is a personal / portfolio project, provided free and as-is. It is **not** a commercial product and is not for sale. Active development is frozen.
 >
 > **Known limitations, stated honestly:**
-> - **LAN vs Internet split requires [Npcap](https://npcap.com).** In a packaged MSIX/Store build, Npcap cannot be installed inside the app sandbox, so the LAN/Internet breakdown is unavailable there and the app falls back to total throughput. For the split, run the plain `fluxbit.exe` with Npcap installed.
-> - **The built-in speed test is approximate.** It measures against a public Cloudflare endpoint and is **not affiliated with or endorsed by** Cloudflare, Ookla, or Speedtest.net. For authoritative figures use [Ookla Speedtest](https://www.speedtest.net/), [Cloudflare](https://speed.cloudflare.com/), or [fast.com](https://fast.com). Treat FluxBit's number as a rough indicator only.
+> - **LAN vs Internet split requires [Npcap](https://npcap.com).** In a packaged MSIX/Store build, Npcap cannot be installed inside the app sandbox, so the LAN/Internet breakdown is unavailable there and the app falls back to total throughput. For the split, run the plain `fluxcap.exe` with Npcap installed.
+> - **The built-in speed test is approximate.** It measures against a public Cloudflare endpoint and is **not affiliated with or endorsed by** Cloudflare, Ookla, or Speedtest.net. For authoritative figures use [Ookla Speedtest](https://www.speedtest.net/), [Cloudflare](https://speed.cloudflare.com/), or [fast.com](https://fast.com). Treat FluxCap's number as a rough indicator only.
 
 ## Features
 
@@ -47,7 +47,7 @@ A minimal network speed monitor with both Windows GUI and cross-platform CLI ver
 ### CLI/Terminal Mode
 ```
 ┌─────────────────────────────────────────────────┐
-│  FluxBit   [Dashboard] Graph  Peers  Speed Test │
+│  FluxCap   [Dashboard] Graph  Peers  Speed Test │
 ├─────────────────────────────────────────────────┤
 │  ↓ 45.2 Mbps  ████████████░░░░░░                │
 │  ▁▂▃▄▅▆▇█▇▆▅▄▃▂▁▂▃▄▅▆▇█                         │
@@ -62,27 +62,27 @@ A minimal network speed monitor with both Windows GUI and cross-platform CLI ver
 ## Installation
 
 ### Windows (GUI)
-1. Download `fluxbit.exe` from [Releases](../../releases)
+1. Download `fluxcap.exe` from [Releases](../../releases)
 2. Run it - that's it!
 
 ### Linux/macOS (CLI)
 ```bash
 # Clone and build
-git clone https://github.com/Stefanhodgman/FluxBit.git
-cd FluxBit
+git clone https://github.com/Stefanhodgman/FluxCap.git
+cd FluxCap
 ./build-linux.sh
 
 # Run
-./fluxbit-cli
+./fluxcap-cli
 ```
 
 ### Termux (Android)
 ```bash
 pkg install golang
-git clone https://github.com/Stefanhodgman/FluxBit.git
-cd FluxBit
+git clone https://github.com/Stefanhodgman/FluxCap.git
+cd FluxCap
 ./build-linux.sh
-./fluxbit-cli
+./fluxcap-cli
 ```
 
 ## Usage
@@ -106,9 +106,9 @@ cd FluxBit
 build.bat
 ```
 Produces:
-- `fluxbit.exe` - Windows GUI
-- `fluxbit-cli.exe` - Terminal Mode
-- `FluxBit.msi` - Installer
+- `fluxcap.exe` - Windows GUI
+- `fluxcap-cli.exe` - Terminal Mode
+- `FluxCap.msi` - Installer
 
 ### Linux/macOS (CLI only)
 ```bash
@@ -120,7 +120,7 @@ Produces:
 
 ## Terminal Mode from Windows
 
-The Windows GUI includes a "Terminal Mode" option in the right-click menu. This launches `fluxbit-cli.exe` in a new terminal window (Windows Terminal or cmd.exe).
+The Windows GUI includes a "Terminal Mode" option in the right-click menu. This launches `fluxcap-cli.exe` in a new terminal window (Windows Terminal or cmd.exe).
 
 ## Tech Stack
 
@@ -131,8 +131,8 @@ The Windows GUI includes a "Terminal Mode" option in the right-click menu. This 
 
 ## Built with AI assistance
 
-FluxBit was developed with substantial AI assistance (Anthropic's Claude / Claude Code). I directed the project end to end — I set the architecture and technical direction, made the design decisions, and reviewed and tested the changes; AI was used as an accelerator for implementation, refactoring, and documentation under my review. I'm noting this openly as a matter of transparency about how the code was produced. The engineering choices — a pure Win32 GUI with no framework, the Charmbracelet TUI, the gopacket-based LAN/Internet split, and the SQLite history layer — are deliberate decisions I stand behind.
+FluxCap was developed with substantial AI assistance (Anthropic's Claude / Claude Code). I directed the project end to end — I set the architecture and technical direction, made the design decisions, and reviewed and tested the changes; AI was used as an accelerator for implementation, refactoring, and documentation under my review. I'm noting this openly as a matter of transparency about how the code was produced. The engineering choices — a pure Win32 GUI with no framework, the Charmbracelet TUI, the gopacket-based LAN/Internet split, and the SQLite history layer — are deliberate decisions I stand behind.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). FluxBit is a free, open-source personal / portfolio project, provided as-is. It is not a commercial product and is not for sale; active development is frozen.
+MIT — see [LICENSE](LICENSE). FluxCap is a free, open-source personal / portfolio project, provided as-is. It is not a commercial product and is not for sale; active development is frozen.

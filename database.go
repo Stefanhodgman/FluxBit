@@ -11,18 +11,18 @@ import (
 	"unsafe"
 )
 
-// getDBPath returns the path to the database file in %APPDATA%\FluxBit
+// getDBPath returns the path to the database file in %APPDATA%\FluxCap
 func getDBPath() string {
 	appData := os.Getenv("APPDATA")
 	if appData == "" {
-		return "fluxbit.db"
+		return "fluxcap.db"
 	}
-	return filepath.Join(appData, "FluxBit", "fluxbit.db")
+	return filepath.Join(appData, "FluxCap", "fluxcap.db")
 }
 
 // getOldDBPath returns the legacy database path for migration
 func getOldDBPath() string {
-	return "C:\\FluxBit\\fluxbit.db"
+	return "C:\\FluxCap\\fluxcap.db"
 }
 
 // ensureDBDir creates the database directory if it doesn't exist
@@ -177,13 +177,13 @@ func initDB() error {
 
 // showDBErrorNotification displays a warning when database initialization fails
 func showDBErrorNotification(err error) {
-	msg := fmt.Sprintf("FluxBit cannot initialize database:\n%v\n\n"+
+	msg := fmt.Sprintf("FluxCap cannot initialize database:\n%v\n\n"+
 		"The app will run without data persistence.", err)
 
 	messageBoxW.Call(
 		0,
 		uintptr(unsafe.Pointer(syscall.StringToUTF16Ptr(msg))),
-		uintptr(unsafe.Pointer(syscall.StringToUTF16Ptr("FluxBit - Database Warning"))),
+		uintptr(unsafe.Pointer(syscall.StringToUTF16Ptr("FluxCap - Database Warning"))),
 		MB_ICONWARNING,
 	)
 }

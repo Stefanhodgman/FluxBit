@@ -22,7 +22,7 @@ import (
 // - actualTimeSpan: stores actual time span from last query
 
 func getThemeColors() ThemeColors {
-	// FluxBit brand colors (BGR format)
+	// FluxCap brand colors (BGR format)
 	// Bright colors - green and blue from icon
 	brightGreen := uintptr(0x00C000)
 	brightBlue := uintptr(0xFF8800)

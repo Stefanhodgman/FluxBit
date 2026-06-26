@@ -5,14 +5,14 @@
          IgnorableNamespaces="uap rescap">
 
   <Identity
-    Name="FluxBit"
-    Publisher="CN=FluxBit"
+    Name="FluxCap"
+    Publisher="CN=FluxCap"
     Version="1.0.0.0"
     ProcessorArchitecture="x64" />
 
   <Properties>
-    <DisplayName>FluxBit</DisplayName>
-    <PublisherDisplayName>FluxBit</PublisherDisplayName>
+    <DisplayName>FluxCap</DisplayName>
+    <PublisherDisplayName>FluxCap</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <Description>Real-time network speed monitor for Windows</Description>
   </Properties>
@@ -26,11 +26,11 @@
   </Resources>
 
   <Applications>
-    <Application Id="FluxBit"
-                 Executable="fluxbit.exe"
+    <Application Id="FluxCap"
+                 Executable="fluxcap.exe"
                  EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="FluxBit"
+        DisplayName="FluxCap"
         Description="Real-time network speed monitor for Windows"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"

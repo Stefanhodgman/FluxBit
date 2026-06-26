@@ -222,7 +222,7 @@ type LANSpeedTestResult struct {
 	Error         error
 }
 
-// runLANSpeedTest tests LAN speed against an available FluxBit peer
+// runLANSpeedTest tests LAN speed against an available FluxCap peer
 func runLANSpeedTest(hwnd syscall.Handle) {
 	if lanSpeedTestRunning {
 		return
@@ -230,11 +230,11 @@ func runLANSpeedTest(hwnd syscall.Handle) {
 	lanSpeedTestRunning = true
 	defer func() { lanSpeedTestRunning = false }()
 
-	// Find available FluxBit peers
-	peer := findBestFluxBitPeer()
+	// Find available FluxCap peers
+	peer := findBestFluxCapPeer()
 	if peer == nil {
 		if menuLogger != nil {
-			menuLogger.Println("LAN speed test: No FluxBit peers available")
+			menuLogger.Println("LAN speed test: No FluxCap peers available")
 		}
 		return
 	}
@@ -288,14 +288,14 @@ func runLANSpeedTest(hwnd syscall.Handle) {
 	}
 }
 
-// findBestFluxBitPeer finds the best available FluxBit peer for testing
-func findBestFluxBitPeer() *PeerInfo {
+// findBestFluxCapPeer finds the best available FluxCap peer for testing
+func findBestFluxCapPeer() *PeerInfo {
 	peersMutex.RLock()
 	defer peersMutex.RUnlock()
 
 	var bestPeer *PeerInfo
 	for _, peer := range activePeers {
-		if peer.IsFluxBit && !isPeerStale(peer) {
+		if peer.IsFluxCap && !isPeerStale(peer) {
 			// Prefer peers with higher reported speeds
 			if bestPeer == nil || peer.DownloadSpeed > bestPeer.DownloadSpeed {
 				bestPeer = peer
@@ -428,8 +428,8 @@ func testLANUpload(targetIP string, sizeMB int) float64 {
 
 // scheduleLANSpeedTest checks if LAN speed test should run and schedules it
 func scheduleLANSpeedTest(hwnd syscall.Handle) {
-	// Only run if we have FluxBit peers
-	peer := findBestFluxBitPeer()
+	// Only run if we have FluxCap peers
+	peer := findBestFluxCapPeer()
 	if peer == nil {
 		return
 	}

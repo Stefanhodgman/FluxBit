@@ -51,7 +51,7 @@ type MIB_IPNETTABLE struct {
 
 var (
 	getIpNetTable = iphlpapi.NewProc("GetIpNetTable")
-	arpPeers      = make(map[string]*PeerInfo) // Non-FluxBit peers from ARP
+	arpPeers      = make(map[string]*PeerInfo) // Non-FluxCap peers from ARP
 	arpMutex      sync.RWMutex
 )
 
@@ -67,7 +67,7 @@ func generatePeerID() string {
 // an integrity/versioning tag for the discovery protocol on a trusted local
 // network — not a real authentication secret against a determined attacker.
 func getPeerSecret() string {
-	return "FluxBit-Peer-Discovery-Shared-Key-v1"
+	return "FluxCap-Peer-Discovery-Shared-Key-v1"
 }
 
 // signMessage creates HMAC-SHA256 signature for a discovery message
@@ -207,7 +207,7 @@ func initPeerDiscovery() error {
 	go cleanupStalePeers()
 	peerLogger.Println("Started stale peer cleanup goroutine")
 
-	// Start ARP table scanner for non-FluxBit peers
+	// Start ARP table scanner for non-FluxCap peers
 	startARPScanner()
 	arpLogger.Println("Started ARP table scanner")
 
@@ -288,7 +288,7 @@ func handleDiscoveryMessage(msg DiscoveryMessage, ip string) {
 				ID:        msg.PeerID,
 				Hostname:  msg.Hostname,
 				IP:        ip,
-				IsFluxBit: true,
+				IsFluxCap: true,
 			}
 			activePeers[msg.PeerID] = peer
 		} else {
@@ -303,7 +303,7 @@ func handleDiscoveryMessage(msg DiscoveryMessage, ip string) {
 		peer.FriendlyName = msg.FriendlyName
 		peer.MAC = msg.MAC
 		peer.IP = ip
-		peer.IsFluxBit = true // Ensure it's marked as FluxBit
+		peer.IsFluxCap = true // Ensure it's marked as FluxCap
 		if msg.Type == "STATS" {
 			peer.DownloadSpeed = msg.DownloadSpeed
 			peer.UploadSpeed = msg.UploadSpeed
@@ -407,10 +407,10 @@ func sendDiscoveryMessage(msgType string) {
 // Stale threshold - peers not seen for this long are marked stale
 const arpStaleThreshold = 45 * time.Second
 
-// isPeerStale returns true if a non-FluxBit peer hasn't been seen recently
+// isPeerStale returns true if a non-FluxCap peer hasn't been seen recently
 func isPeerStale(peer *PeerInfo) bool {
-	if peer.IsFluxBit {
-		return false // FluxBit peers have their own timeout
+	if peer.IsFluxCap {
+		return false // FluxCap peers have their own timeout
 	}
 	return time.Since(peer.LastSeen) > arpStaleThreshold
 }
@@ -427,7 +427,7 @@ func cleanupStalePeers() {
 	for range ticker.C {
 		now := time.Now()
 
-		// Clean up FluxBit peers
+		// Clean up FluxCap peers
 		peersMutex.Lock()
 		for id, peer := range activePeers {
 			if now.Sub(peer.LastSeen) > peerTimeout {
@@ -451,62 +451,62 @@ func cleanupStalePeers() {
 	}
 }
 
-// getPeerCount returns the number of active peers (FluxBit + ARP)
+// getPeerCount returns the number of active peers (FluxCap + ARP)
 func getPeerCount() int {
 	peersMutex.RLock()
-	fluxbitCount := len(activePeers)
+	fluxcapCount := len(activePeers)
 	peersMutex.RUnlock()
 
 	arpMutex.RLock()
 	arpCount := len(arpPeers)
 	arpMutex.RUnlock()
 
-	return fluxbitCount + arpCount
+	return fluxcapCount + arpCount
 }
 
 // getPeersList returns a sorted list of all peers
-// FluxBit peers first (sorted by bandwidth desc), then ARP peers (sorted by IP, excluding FluxBit IPs)
+// FluxCap peers first (sorted by bandwidth desc), then ARP peers (sorted by IP, excluding FluxCap IPs)
 func getPeersList() []*PeerInfo {
-	// Collect FluxBit peers and build IP set for filtering
+	// Collect FluxCap peers and build IP set for filtering
 	peersMutex.RLock()
-	fluxbitPeers := make([]*PeerInfo, 0, len(activePeers))
-	fluxbitIPs := make(map[string]bool)
+	fluxcapPeers := make([]*PeerInfo, 0, len(activePeers))
+	fluxcapIPs := make(map[string]bool)
 	for _, p := range activePeers {
-		fluxbitPeers = append(fluxbitPeers, p)
-		fluxbitIPs[p.IP] = true
+		fluxcapPeers = append(fluxcapPeers, p)
+		fluxcapIPs[p.IP] = true
 	}
 	peersMutex.RUnlock()
 
-	// Collect ARP peers, excluding any that are FluxBit peers
+	// Collect ARP peers, excluding any that are FluxCap peers
 	arpMutex.RLock()
-	nonFluxbitPeers := make([]*PeerInfo, 0, len(arpPeers))
+	nonFluxcapPeers := make([]*PeerInfo, 0, len(arpPeers))
 	for _, p := range arpPeers {
-		if !fluxbitIPs[p.IP] {
-			nonFluxbitPeers = append(nonFluxbitPeers, p)
+		if !fluxcapIPs[p.IP] {
+			nonFluxcapPeers = append(nonFluxcapPeers, p)
 		}
 	}
 	arpMutex.RUnlock()
 
-	// Sort FluxBit peers by total bandwidth (descending)
-	sort.Slice(fluxbitPeers, func(i, j int) bool {
-		totalI := fluxbitPeers[i].DownloadSpeed + fluxbitPeers[i].UploadSpeed
-		totalJ := fluxbitPeers[j].DownloadSpeed + fluxbitPeers[j].UploadSpeed
+	// Sort FluxCap peers by total bandwidth (descending)
+	sort.Slice(fluxcapPeers, func(i, j int) bool {
+		totalI := fluxcapPeers[i].DownloadSpeed + fluxcapPeers[i].UploadSpeed
+		totalJ := fluxcapPeers[j].DownloadSpeed + fluxcapPeers[j].UploadSpeed
 		return totalI > totalJ
 	})
 
-	// Sort non-FluxBit peers by IP address (ascending, so .254 is at bottom)
-	sort.Slice(nonFluxbitPeers, func(i, j int) bool {
+	// Sort non-FluxCap peers by IP address (ascending, so .254 is at bottom)
+	sort.Slice(nonFluxcapPeers, func(i, j int) bool {
 		// Parse IP addresses and compare numerically
-		ipI := net.ParseIP(nonFluxbitPeers[i].IP)
-		ipJ := net.ParseIP(nonFluxbitPeers[j].IP)
+		ipI := net.ParseIP(nonFluxcapPeers[i].IP)
+		ipJ := net.ParseIP(nonFluxcapPeers[j].IP)
 		if ipI == nil || ipJ == nil {
-			return nonFluxbitPeers[i].IP < nonFluxbitPeers[j].IP
+			return nonFluxcapPeers[i].IP < nonFluxcapPeers[j].IP
 		}
 		// Compare as IPv4
 		ipI = ipI.To4()
 		ipJ = ipJ.To4()
 		if ipI == nil || ipJ == nil {
-			return nonFluxbitPeers[i].IP < nonFluxbitPeers[j].IP
+			return nonFluxcapPeers[i].IP < nonFluxcapPeers[j].IP
 		}
 		// Compare each octet
 		for k := 0; k < 4; k++ {
@@ -517,10 +517,10 @@ func getPeersList() []*PeerInfo {
 		return false
 	})
 
-	// Combine: FluxBit first, then ARP
-	result := make([]*PeerInfo, 0, len(fluxbitPeers)+len(nonFluxbitPeers))
-	result = append(result, fluxbitPeers...)
-	result = append(result, nonFluxbitPeers...)
+	// Combine: FluxCap first, then ARP
+	result := make([]*PeerInfo, 0, len(fluxcapPeers)+len(nonFluxcapPeers))
+	result = append(result, fluxcapPeers...)
+	result = append(result, nonFluxcapPeers...)
 
 	return result
 }
@@ -555,9 +555,9 @@ func showPeersPopup(hwnd syscall.Handle) {
 	peers := getPeersList()
 	var msg string
 	if len(peers) == 0 {
-		msg = "No FluxBit peers found on the network.\n\nOther FluxBit users on your local network will appear here automatically."
+		msg = "No FluxCap peers found on the network.\n\nOther FluxCap users on your local network will appear here automatically."
 	} else {
-		msg = fmt.Sprintf("FluxBit Peers on Network (%d found):\n\n", len(peers))
+		msg = fmt.Sprintf("FluxCap Peers on Network (%d found):\n\n", len(peers))
 		for _, p := range peers {
 			msg += fmt.Sprintf("%s (%s)\n", p.Hostname, p.IP)
 			msg += fmt.Sprintf("  Down: %s  Up: %s\n\n", formatSpeed(p.DownloadSpeed), formatSpeed(p.UploadSpeed))
@@ -572,7 +572,7 @@ func showPeersPopup(hwnd syscall.Handle) {
 	)
 }
 
-// scanARPTable reads the Windows ARP table and discovers non-FluxBit peers
+// scanARPTable reads the Windows ARP table and discovers non-FluxCap peers
 func scanARPTable() {
 	arpLogger.Println("Starting ARP table scan...")
 
@@ -649,18 +649,18 @@ func scanARPTable() {
 			continue
 		}
 
-		// Check if this is already a FluxBit peer (by IP)
+		// Check if this is already a FluxCap peer (by IP)
 		peersMutex.RLock()
-		isFluxBit := false
+		isFluxCap := false
 		for _, p := range activePeers {
-			if p.IP == ip && p.IsFluxBit {
-				isFluxBit = true
+			if p.IP == ip && p.IsFluxCap {
+				isFluxCap = true
 				break
 			}
 		}
 		peersMutex.RUnlock()
 
-		if isFluxBit {
+		if isFluxCap {
 			skippedCount++
 			continue
 		}
@@ -677,7 +677,7 @@ func scanARPTable() {
 				Hostname:  hostname,
 				IP:        ip,
 				MAC:       mac,
-				IsFluxBit: false,
+				IsFluxCap: false,
 				LastSeen:  time.Now(),
 			}
 			arpPeers[peerID] = peer

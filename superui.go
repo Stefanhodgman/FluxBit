@@ -151,7 +151,7 @@ func drawSuperHeader(hdc uintptr, width, height int32, colors ThemeColors) {
 	selectObject.Call(hdc, hFontLarge)
 	setTextColor.Call(hdc, colors.textPrimary)
 	titleRect := RECT{12, 0, 180, height}
-	drawTextW.Call(hdc, uintptr(unsafe.Pointer(syscall.StringToUTF16Ptr("FluxBit Dashboard"))),
+	drawTextW.Call(hdc, uintptr(unsafe.Pointer(syscall.StringToUTF16Ptr("FluxCap Dashboard"))),
 		17, uintptr(unsafe.Pointer(&titleRect)), DT_LEFT|DT_VCENTER|DT_SINGLELINE)
 
 	// Status indicators in center
@@ -635,14 +635,14 @@ func drawSuperPeersPanel(hdc uintptr, x, y, w, h int32, colors ThemeColors) {
 		selectObject.Call(hdc, hFontSmall)
 
 		// Line 1: indicator + name + speed
-		if peer.IsFluxBit {
+		if peer.IsFluxCap {
 			setTextColor.Call(hdc, 0xAAAA00) // Teal
 		} else {
 			setTextColor.Call(hdc, colors.textDim)
 		}
 
 		indicator := "○"
-		if peer.IsFluxBit {
+		if peer.IsFluxCap {
 			indicator = "●"
 		}
 		indRect := RECT{x + 8, entryY, x + 18, entryY + 14}
@@ -662,8 +662,8 @@ func drawSuperPeersPanel(hdc uintptr, x, y, w, h int32, colors ThemeColors) {
 		drawTextW.Call(hdc, uintptr(unsafe.Pointer(syscall.StringToUTF16Ptr(name))),
 			uintptr(len(name)), uintptr(unsafe.Pointer(&nameRect)), DT_LEFT|DT_SINGLELINE)
 
-		// Speed (FluxBit peers)
-		if peer.IsFluxBit {
+		// Speed (FluxCap peers)
+		if peer.IsFluxCap {
 			speedStr := fmt.Sprintf("%.1f/%.1f", peer.DownloadSpeed/1e6*8, peer.UploadSpeed/1e6*8)
 			setTextColor.Call(hdc, colors.textSecondary)
 			speedRect := RECT{x + w/2, entryY, x + w - 8, entryY + 14}

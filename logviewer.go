@@ -663,7 +663,7 @@ func showLogViewer() {
 	}
 
 	// Register window class for log viewer
-	className := syscall.StringToUTF16Ptr("FluxBitLogViewer")
+	className := syscall.StringToUTF16Ptr("FluxCapLogViewer")
 
 	// Create dark background brush and set text color
 	if darkBgBrush == 0 {
@@ -700,7 +700,7 @@ func showLogViewer() {
 	hwndPtr, _, _ := createWindowExW.Call(
 		exStyle,
 		uintptr(unsafe.Pointer(className)),
-		uintptr(unsafe.Pointer(syscall.StringToUTF16Ptr("FluxBit - Activity Log"))),
+		uintptr(unsafe.Pointer(syscall.StringToUTF16Ptr("FluxCap - Activity Log"))),
 		WS_POPUP|WS_CAPTION|WS_SYSMENU|WS_THICKFRAME|WS_VISIBLE,
 		uintptr(logX), uintptr(logY),
 		uintptr(logW), uintptr(logH),

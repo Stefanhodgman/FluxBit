@@ -15,7 +15,7 @@ type IPCPeer struct {
 	IP            string  `json:"ip"`
 	DownloadSpeed float64 `json:"downloadSpeed"`
 	UploadSpeed   float64 `json:"uploadSpeed"`
-	IsFluxBit     bool    `json:"isFluxBit"`
+	IsFluxCap     bool    `json:"isFluxCap"`
 }
 
 // IPCStats is the data sent to CLI clients
@@ -140,7 +140,7 @@ func broadcastIPCStats() {
 				IP:            p.IP,
 				DownloadSpeed: p.DownloadSpeed,
 				UploadSpeed:   p.UploadSpeed,
-				IsFluxBit:     p.IsFluxBit,
+				IsFluxCap:     p.IsFluxCap,
 			})
 		}
 

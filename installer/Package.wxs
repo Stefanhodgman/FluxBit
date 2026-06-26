@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
-    <Package Name="FluxBit"
-             Manufacturer="FluxBit"
+    <Package Name="FluxCap"
+             Manufacturer="FluxCap"
              Version="1.1.0.0"
              UpgradeCode="9F4B2C3D-5E6F-7A8B-9C0D-1E2F3A4B5C6D"
              Scope="perUser"
              InstallerVersion="500">
 
-        <MajorUpgrade DowngradeErrorMessage="A newer version of FluxBit is already installed." 
+        <MajorUpgrade DowngradeErrorMessage="A newer version of FluxCap is already installed." 
                       Schedule="afterInstallInitialize"
                       AllowSameVersionUpgrades="yes" />
         <MediaTemplate EmbedCab="yes" />
 
         <!-- Icon for Add/Remove Programs -->
-        <Icon Id="FluxBitIcon" SourceFile="icon.ico" />
-        <Property Id="ARPPRODUCTICON" Value="FluxBitIcon" />
+        <Icon Id="FluxCapIcon" SourceFile="icon.ico" />
+        <Property Id="ARPPRODUCTICON" Value="FluxCapIcon" />
 
         <!-- Include minimal UI with progress and completion dialog -->
         <!-- Use InstallDir UI for professional feel -->
@@ -28,15 +28,15 @@
         <WixVariable Id="WixUILicenseRtf" Value="installer\License.rtf" />
 
         <StandardDirectory Id="LocalAppDataFolder">
-            <Directory Id="INSTALLFOLDER" Name="FluxBit">
+            <Directory Id="INSTALLFOLDER" Name="FluxCap">
                 <Component Id="MainExecutable" Guid="A1B2C3D4-E5F6-7A8B-9C0D-1E2F3A4B5C6D">
-                    <File Id="FluxBitExe" Source="fluxbit.exe" KeyPath="yes" />
+                    <File Id="FluxCapExe" Source="fluxcap.exe" KeyPath="yes" />
                 </Component>
                 <Component Id="CliExecutable" Guid="E5F6A7B8-C9D0-1E2F-3A4B-5C6D7E8F9A0B">
-                    <File Id="FluxBitCliExe" Source="fluxbit-cli.exe" KeyPath="yes" />
+                    <File Id="FluxCapCliExe" Source="fluxcap-cli.exe" KeyPath="yes" />
                 </Component>
                 <Component Id="IconFile" Guid="B2C3D4E5-F6A7-8B9C-0D1E-2F3A4B5C6D7E">
-                    <File Id="FluxBitIco" Source="icon.ico" KeyPath="yes" />
+                    <File Id="FluxCapIco" Source="icon.ico" KeyPath="yes" />
                 </Component>
                 <Component Id="NpcapScript" Guid="F6A7B8C9-D0E1-2F3A-4B5C-6D7E8F9A0B1C">
                     <File Id="InstallNpcapPs1" Source="installer/Install-Npcap.ps1" KeyPath="yes" />
@@ -47,16 +47,16 @@
         <StandardDirectory Id="DesktopFolder">
             <Component Id="DesktopShortcut" Guid="D4E5F6A7-B8C9-0D1E-2F3A-4B5C6D7E8F9A">
                 <Shortcut Id="DesktopShortcut"
-                          Name="FluxBit"
+                          Name="FluxCap"
                           Description="Network Speed Monitor"
-                          Target="[INSTALLFOLDER]fluxbit.exe"
+                          Target="[INSTALLFOLDER]fluxcap.exe"
                           WorkingDirectory="INSTALLFOLDER"
-                          Icon="FluxBitIcon" />
-                <RegistryValue Root="HKCU" Key="Software\FluxBit" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+                          Icon="FluxCapIcon" />
+                <RegistryValue Root="HKCU" Key="Software\FluxCap" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
             </Component>
         </StandardDirectory>
 
-        <Feature Id="ProductFeature" Title="FluxBit" Level="1">
+        <Feature Id="ProductFeature" Title="FluxCap" Level="1">
             <ComponentRef Id="MainExecutable" />
             <ComponentRef Id="CliExecutable" />
             <ComponentRef Id="IconFile" />
@@ -72,17 +72,17 @@
         <CustomAction Id="SetNpcapTarget" Property="WixShellExecTarget" Value="powershell.exe -ExecutionPolicy Bypass -NoProfile -File &quot;[INSTALLFOLDER]Install-Npcap.ps1&quot;" />
         <CustomAction Id="LaunchNpcap" BinaryRef="Wix4UtilCA_X86" DllEntry="WixShellExec" Impersonate="yes" />
 
-        <!-- Set target to FluxBit, then launch -->
-        <CustomAction Id="SetFluxBitTarget" Property="WixShellExecTarget" Value="[#FluxBitExe]" />
-        <CustomAction Id="LaunchFluxBit" BinaryRef="Wix4UtilCA_X86" DllEntry="WixShellExec" Impersonate="yes" />
+        <!-- Set target to FluxCap, then launch -->
+        <CustomAction Id="SetFluxCapTarget" Property="WixShellExecTarget" Value="[#FluxCapExe]" />
+        <CustomAction Id="LaunchFluxCap" BinaryRef="Wix4UtilCA_X86" DllEntry="WixShellExec" Impersonate="yes" />
 
         <UI>
             <!-- When checkbox is checked, launch Npcap first -->
             <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="SetNpcapTarget" Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 and NOT Installed" Order="1" />
             <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchNpcap" Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 and NOT Installed" Order="2" />
-            <!-- Then launch FluxBit -->
-            <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="SetFluxBitTarget" Condition="NOT Installed" Order="3" />
-            <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchFluxBit" Condition="NOT Installed" Order="4" />
+            <!-- Then launch FluxCap -->
+            <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="SetFluxCapTarget" Condition="NOT Installed" Order="3" />
+            <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchFluxCap" Condition="NOT Installed" Order="4" />
         </UI>
 
     </Package>

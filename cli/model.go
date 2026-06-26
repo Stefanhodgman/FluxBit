@@ -114,7 +114,7 @@ type PeerInfo struct {
 	DownloadSpeed float64
 	UploadSpeed   float64
 	LastSeen      time.Time
-	IsFluxBit     bool
+	IsFluxCap     bool
 }
 
 // Key bindings
@@ -321,7 +321,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 					IP:            p.IP,
 					DownloadSpeed: p.DownloadSpeed,
 					UploadSpeed:   p.UploadSpeed,
-					IsFluxBit:     p.IsFluxBit,
+					IsFluxCap:     p.IsFluxCap,
 				}
 			}
 		}
@@ -393,7 +393,7 @@ func (m Model) renderHeader() string {
 		tabRow += style.Render(tab) + " "
 	}
 
-	title := TitleStyle.Render("FluxBit")
+	title := TitleStyle.Render("FluxCap")
 	return HeaderStyle.Width(m.width - 2).Render(title + "  " + tabRow)
 }
 
@@ -550,7 +550,7 @@ func (m Model) renderPeers() string {
 	if len(m.peers) == 0 {
 		return BoxStyle.Width(m.width - 4).Render(
 			HelpStyle.Render("No peers discovered yet.\n\n" +
-				"Peers running FluxBit on your local network\n" +
+				"Peers running FluxCap on your local network\n" +
 				"will appear here automatically."),
 		)
 	}

@@ -17,7 +17,7 @@ func main() {
 
 	// Run the program
 	if _, err := p.Run(); err != nil {
-		fmt.Fprintf(os.Stderr, "Error running FluxBit: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error running FluxCap: %v\n", err)
 		os.Exit(1)
 	}
 }

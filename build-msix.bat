@@ -1,9 +1,9 @@
 @echo off
-echo Building FluxBit MSIX Package (Microsoft Store version)...
+echo Building FluxCap MSIX Package (Microsoft Store version)...
 
 set MAKEAPPX="C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64\makeappx.exe"
 set MSIX_DIR=msix
-set OUTPUT=FluxBit.msix
+set OUTPUT=FluxCap.msix
 
 REM Generate version info resource (icon + manifest + version)
 echo Generating version resource...
@@ -13,11 +13,11 @@ if %errorlevel% neq 0 (
 )
 
 REM Build a Store-specific exe with -tags store (disables Npcap download functionality)
-echo Building fluxbit.exe for Microsoft Store (with -tags store)...
+echo Building fluxcap.exe for Microsoft Store (with -tags store)...
 set CGO_ENABLED=0
-go build -tags store -ldflags="-H windowsgui" -o %MSIX_DIR%\fluxbit.exe
+go build -tags store -ldflags="-H windowsgui" -o %MSIX_DIR%\fluxcap.exe
 if %errorlevel% neq 0 (
-    echo ERROR: Failed to build fluxbit.exe for Store
+    echo ERROR: Failed to build fluxcap.exe for Store
     exit /b 1
 )
 echo Store version built successfully (Npcap download disabled).

@@ -216,7 +216,7 @@ var (
 	hResizeCursor  uintptr
 	hHandCursor    uintptr
 	hTrayIcon      uintptr
-	hFluxBitIcon   uintptr // Small FluxBit icon for peer list
+	hFluxCapIcon   uintptr // Small FluxCap icon for peer list
 
 	// History for different time ranges (60 samples each)
 	downloadHistory1Min  [GRAPH_SAMPLES]float64
@@ -1171,8 +1171,8 @@ func wndProc(hwnd syscall.Handle, msg uint32, wParam, lParam uintptr) uintptr {
 						name = name[:10]
 					}
 
-					if peer.IsFluxBit {
-						// FluxBit peer: two 7px bars (download + upload) with segmented style
+					if peer.IsFluxCap {
+						// FluxCap peer: two 7px bars (download + upload) with segmented style
 						iconSpace := int32(16)
 						barStartX := peerBlockX + iconSpace
 						barW := barFullW - iconSpace
@@ -1198,21 +1198,21 @@ func wndProc(hwnd syscall.Handle, msg uint32, wParam, lParam uintptr) uintptr {
 						// Draw segmented upload bar
 						drawSegmentedBar(hdc, barStartX, upBarY, barW, thinBarH, upRatio, colors.uploadBarColor, true)
 
-						// Draw FluxBit icon on left (over background area)
+						// Draw FluxCap icon on left (over background area)
 						// Background for icon area (theme-aware)
 						iconBgRect := RECT{peerBlockX, barY, peerBlockX + iconSpace, barY + barH}
 						hIconBg, _, _ := createSolidBrush.Call(colors.graphBgColor)
 						fillRect.Call(hdc, uintptr(unsafe.Pointer(&iconBgRect)), hIconBg)
 						deleteObject.Call(hIconBg)
 
-						if hFluxBitIcon != 0 {
+						if hFluxCapIcon != 0 {
 							iconY := barY + (barH-12)/2
-							drawIconEx.Call(hdc, uintptr(peerBlockX+2), uintptr(iconY), hFluxBitIcon, 12, 12, 0, 0, 0x0003)
+							drawIconEx.Call(hdc, uintptr(peerBlockX+2), uintptr(iconY), hFluxCapIcon, 12, 12, 0, 0, 0x0003)
 						} else {
 							selectObject.Call(hdc, hFontIcons)
 							setTextColor.Call(hdc, 0x00CCFF)
 							iconRect := RECT{peerBlockX + 2, barY, peerBlockX + 14, barY + barH}
-							drawTextW.Call(hdc, uintptr(unsafe.Pointer(syscall.StringToUTF16Ptr(ICON_FLUXBIT))),
+							drawTextW.Call(hdc, uintptr(unsafe.Pointer(syscall.StringToUTF16Ptr(ICON_FLUXCAP))),
 								1, uintptr(unsafe.Pointer(&iconRect)), DT_LEFT|DT_VCENTER|DT_SINGLELINE)
 						}
 
@@ -1228,7 +1228,7 @@ func wndProc(hwnd syscall.Handle, msg uint32, wParam, lParam uintptr) uintptr {
 						drawTextW.Call(hdc, uintptr(unsafe.Pointer(syscall.StringToUTF16Ptr(speedText))),
 							uintptr(len(speedText)), uintptr(unsafe.Pointer(&speedRect)), DT_RIGHT|DT_VCENTER|DT_SINGLELINE)
 					} else {
-						// Non-FluxBit peer: show gray bar with just name and IP
+						// Non-FluxCap peer: show gray bar with just name and IP
 						isStale := isPeerStale(peer)
 
 						// Use theme-aware colors, dimmer for stale peers
@@ -1600,7 +1600,7 @@ func wndProc(hwnd syscall.Handle, msg uint32, wParam, lParam uintptr) uintptr {
 						name = peer.FriendlyName
 					}
 					var peerTip string
-					if peer.IsFluxBit {
+					if peer.IsFluxCap {
 						peerTip = fmt.Sprintf("%s (%s) - %s down, %s up", name, peer.IP, formatSpeedShort(peer.DownloadSpeed), formatSpeedShort(peer.UploadSpeed))
 					} else {
 						peerTip = fmt.Sprintf("%s (%s) - network device", name, peer.IP)
@@ -2267,7 +2267,7 @@ func wndProc(hwnd syscall.Handle, msg uint32, wParam, lParam uintptr) uintptr {
 }
 
 func main() {
-	logStartup("=== FluxBit Starting ===")
+	logStartup("=== FluxCap Starting ===")
 	logStartup("App startup initiated")
 
 	// Initialize UI logger
@@ -2276,7 +2276,7 @@ func main() {
 
 	// Prevent multiple instances
 	logStartup("Checking for multiple instances")
-	mutexName := syscall.StringToUTF16Ptr("FluxBitMutex")
+	mutexName := syscall.StringToUTF16Ptr("FluxCapMutex")
 	h, _, _ := openMutexW.Call(0x00100000, 0, uintptr(unsafe.Pointer(mutexName)))
 	if h != 0 {
 		logStartup("Another instance is already running, exiting")
@@ -2297,16 +2297,16 @@ func main() {
 	}
 
 	logStartup("Loading cursors and icons")
-	className := syscall.StringToUTF16Ptr("FluxBitClass")
+	className := syscall.StringToUTF16Ptr("FluxCapClass")
 	hArrowCursor, _, _ = loadCursorW.Call(0, uintptr(IDC_ARROW))
 	hResizeCursor, _, _ = loadCursorW.Call(0, uintptr(IDC_SIZEWE))
 	hHandCursor, _, _ = loadCursorW.Call(0, uintptr(IDC_HAND))
 
-	// Load FluxBit icon for peer list (12x12 size)
+	// Load FluxCap icon for peer list (12x12 size)
 	exePath, _ := os.Executable()
 	iconPath := filepath.Join(filepath.Dir(exePath), "icon.ico")
 	logStartup("Loading icon from: %s", iconPath)
-	hFluxBitIcon, _, _ = loadImageW.Call(
+	hFluxCapIcon, _, _ = loadImageW.Call(
 		0,
 		uintptr(unsafe.Pointer(syscall.StringToUTF16Ptr(iconPath))),
 		IMAGE_ICON,
@@ -2470,7 +2470,7 @@ func main() {
 	hwndPtr, _, _ := createWindowExW.Call(
 		WS_EX_LAYERED|WS_EX_TOOLWINDOW,
 		uintptr(unsafe.Pointer(className)),
-		uintptr(unsafe.Pointer(syscall.StringToUTF16Ptr("FluxBit"))),
+		uintptr(unsafe.Pointer(syscall.StringToUTF16Ptr("FluxCap"))),
 		WS_POPUP|WS_VISIBLE,
 		uintptr(windowX), uintptr(windowY),
 		uintptr(createWidth), uintptr(createHeight),
@@ -2498,7 +2498,7 @@ func main() {
 		UCallbackMessage: WM_TRAYICON,
 		HIcon:            syscall.Handle(hTrayIcon),
 	}
-	tip := "FluxBit - Network Monitor"
+	tip := "FluxCap - Network Monitor"
 	for i := 0; i < len(tip) && i < 127; i++ {
 		nid.SzTip[i] = uint16(tip[i])
 	}
@@ -2521,7 +2521,7 @@ func main() {
 	logStartup("Scheduling speed test if needed")
 	scheduleSpeedTestIfNeeded(mainHwnd)
 
-	// Schedule LAN speed test if we have FluxBit peers (after a delay)
+	// Schedule LAN speed test if we have FluxCap peers (after a delay)
 	go func() {
 		time.Sleep(30 * time.Second) // Wait for peers to be discovered
 		scheduleLANSpeedTest(mainHwnd)
@@ -2540,7 +2540,7 @@ func main() {
 		setTimer.Call(uintptr(mainHwnd), timerIdNpcapCheck, 5000, 0)
 	}
 
-	logStartup("=== FluxBit Initialization Complete ===")
+	logStartup("=== FluxCap Initialization Complete ===")
 	logStartup("Entering message loop")
 
 	var msg MSG
@@ -2554,5 +2554,5 @@ func main() {
 		dispatchMessage.Call(uintptr(unsafe.Pointer(&msg)))
 	}
 
-	logStartup("=== FluxBit Shutting Down ===")
+	logStartup("=== FluxCap Shutting Down ===")
 }
